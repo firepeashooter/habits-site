@@ -94,10 +94,6 @@ class CreateInstance(APIView):
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-#Creates an instance in the database callable from anywhere
-def create_instance(todo):
-    return
-
 
 #Starts at today, then creates the "number of days" number of daily instances for that task (i wonder how long this takes to run)
 class CreateDailies(APIView):
@@ -125,8 +121,9 @@ class CreateDailies(APIView):
 
                 print(todos[i])
 
-                #send it to CreateInstanceFunction
-                # create_instance(todo);
+                #attempt to serialize and save it
+                serializer = TaskInstanceSerializer(data=todos[i])
+                print(serializer.is_valid())
 
             #update the date after each set
             cur_date = cur_date + timedelta(days=1)

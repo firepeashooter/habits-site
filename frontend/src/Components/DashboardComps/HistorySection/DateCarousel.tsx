@@ -54,9 +54,17 @@ function DateCarousel({ fetchAllTodoLists }: DateCarouselProps) {
 
 	return (
 		<div className="flex items-center w-full justify-around">
-			<button onClick={() => changeDate("back")} className="w-7 h-7 bg-amber-600"> L </button>
+			<button
+				onClick={() => changeDate("back")}
+				className="flex items-center justify-center w-10 h-10 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 rounded-lg">
+				L
+			</button>
 			<DateButton date={formattedDate} fetchAllTodoLists={fetchAllTodoLists} setCurDate={setCurDate} />
-			<button onClick={() => changeDate("forward")} className="w-7 h-7 bg-amber-600"> R </button>
+			<button
+				onClick={() => changeDate("forward")}
+				className="flex items-center justify-center w-10 h-10 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 rounded-lg">
+				R
+			</button>
 
 
 		</div>
