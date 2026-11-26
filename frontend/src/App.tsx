@@ -4,6 +4,7 @@ import SignUp from "./Pages/SignUp"
 import LandingPage from "./Pages/LandingPage";
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ProtectedRoute from "./Components/SignInComps/ProtectedRoute";
+import CreateDailies from "./Pages/CreateDailies";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
 				{/*PRIVATE ROUTES*/}
 				<Route element={<ProtectedRoute />}>
 					<Route path="/dashboard" element={<Dashboard />} />
+					<Route path="/create-dailies" element={<CreateDailies />} />
 				</Route>
 
 			</Routes>
