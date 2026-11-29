@@ -17,14 +17,16 @@ function AddDailiesCard() {
 
 		const formData = new FormData(event.currentTarget);
 		const formValues = Object.fromEntries(formData.entries());
+		formValues["todos"] = todos;
 
+		//TODO: Push these to our create dailies endpoint
 		console.log(formValues);
 	}
 
 	function addTodo(text: string, type: string) {
 
 		const clientID = crypto.randomUUID()
-		const updatedTodos = [...todos, { id: clientID, name: text }]
+		const updatedTodos = [...todos, { id: clientID, name: text, is_completed: false, is_daily: true }]
 		setTodos(updatedTodos);
 
 	}
