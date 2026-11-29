@@ -3,7 +3,7 @@ import { PlusIcon } from "./PlusIcon"
 
 
 interface AddTodoButtonType {
-	type: string;
+	type?: string;
 	addTodo: (text: string, type: string) => void;
 
 }
