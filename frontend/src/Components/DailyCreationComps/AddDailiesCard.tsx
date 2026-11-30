@@ -11,6 +11,40 @@ function AddDailiesCard() {
 
 	const [todos, setTodos] = useState([]);
 
+	async function postDailies(formValues: Object) {
+
+		const token = localStorage.getItem("accessToken");
+
+		const headers = {
+			"Content-Type": "application/json",
+			"Authorization": `Bearer ${token}`
+		};
+
+		console.log("Adding Entry to Backend");
+
+		try {
+
+			const response = await fetch(`http://127.0.0.1:8000/api/habits/createDailies/`, {
+				method: "POST",
+				headers,
+				body: JSON.stringify(formValues)
+			});
+
+			if (!response.ok) {
+				throw new Error("Failed to Save");
+				//TODO: and eventually remove it from the frontend list
+			}
+
+			const data = await response.json()
+			console.log(data)
+
+		} catch (error) {
+			console.log(error);
+		}
+
+	}
+
+
 
 	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault()
@@ -21,12 +55,15 @@ function AddDailiesCard() {
 
 		//TODO: Push these to our create dailies endpoint
 		console.log(formValues);
+
+		postDailies(formValues);
+
+
 	}
 
 	function addTodo(text: string, type: string) {
 
-		const clientID = crypto.randomUUID()
-		const updatedTodos = [...todos, { id: clientID, name: text, is_completed: false, is_daily: true }]
+		const updatedTodos = [...todos, { name: text, is_completed: false, is_daily: true }]
 		setTodos(updatedTodos);
 
 	}
@@ -49,7 +86,7 @@ function AddDailiesCard() {
 
 				{(todos.length < 3) && <AddTodoButton addTodo={addTodo} />}
 
-				<InputField placeholder="Enter ammount of days to create daily for" type="number" name="num_days" />
+				<InputField placeholder="Enter ammount of days to create daily for" type="number" name="number_of_days" />
 
 				<SubmitButton text="Create Dailes" />
 			</form>

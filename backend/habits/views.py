@@ -129,7 +129,7 @@ class CreateDailies(APIView):
             cur_date = cur_date + timedelta(days=1)
             
 
-        return Response(status=status.HTTP_200_OK)
+        return Response({"test": "ok"}, status=status.HTTP_200_OK)
 
 
 class ToggleInstanceComplete(APIView):
